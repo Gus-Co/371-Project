@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+    <h1>Welcome to the Community Portal</h1>
+    <p>Your one-stop place for community news and events.</p>
+
+    <h2>Upcoming Events</h2>
+    <div class="events-grid">
+        <% upcomingEvents.forEach(event => { %>
+            <div class="event-card">
+                <img src="<%= event.image %>" alt="<%= event.title %>" class="event-image">
+                <h3><%= event.title %></h3>
+                <p><strong>Date:</strong> <%= new Date(event.date).toLocaleDateString() %></p>
+                <p><strong>Location:</strong> <%= event.location %></p>
+            </div>
+        <% }); %>
+    </div>
+    <a href="/events" class="view-all-link">View All Events</a>
+</div>
+
+<%- include('../partials/footer') %>
